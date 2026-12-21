@@ -67,20 +67,20 @@ Böylece geçmişteki her model; aynı kod, aynı veri ve aynı parametrelerle y
 Tarayıcı (localhost:8501)
    │
    ▼
-┌─────────────────────────── Docker Compose ağı ───────────────────────────┐
-│                                                                           │
-│   pm-frontend   Streamlit arayüzü                 port 8501               │
-│        │  http://api:8000/predict                                         │
-│        ▼                                                                  │
-│   pm-api        FastAPI + model                   port 8000               │
-│        │  http://mlflow:5000  (@champion modeli açılışta bir kez iner)    │
-│        ▼                                                                  │
-│   pm-mlflow     MLflow sunucusu ve Registry       port 5000               │
-│                                                                           │
-└──────────────────────────────────┬────────────────────────────────────────┘
-                                   │ volume (bind mount)
-                                   ▼
-              mlflow.db, mlartifacts/  (bilgisayarda kalır)
+┌──────────────── Docker Compose ağı ────────────────┐
+│                                                    │
+│  pm-frontend  Streamlit arayüzü         port 8501  │
+│       │  http://api:8000/predict                   │
+│       ▼                                            │
+│  pm-api       FastAPI + model           port 8000  │
+│       │  http://mlflow:5000  (@champion)           │
+│       ▼                                            │
+│  pm-mlflow    MLflow + Registry         port 5000  │
+│                                                    │
+└──────────────────────────┬─────────────────────────┘
+                           │ volume (bind mount)
+                           ▼
+          mlflow.db, mlartifacts/ (bilgisayarda kalır)
 ```
 
 Bir tahmin isteğinin yolculuğu:
